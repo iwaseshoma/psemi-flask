@@ -20,13 +20,13 @@
     <label for="details">Details</label>
     <input type="text" name="details" value="{{ task.details }}" />
     <input type="submit" value="Save" />
-    <a href="/">Cancel</a>
+    <a href="/" class="cancel">Cancel</a>
   </form>
   {% else %}
   <h2> タイトル : {{ task.title }}</h2>
   <p> 詳細 : {{ task.details }}</p>
-  <a href="/update/{{ task.id }}" role="button">Update</a>
-  <a href="/delete/{{ task.id }}" role="button">Delete</a>
+  <a href="/update/{{ task.id }}" role="button" class="update">Update</a>
+  <a href="/delete/{{ task.id }}" role="button" class="delete">Delete</a>
   {% endif %}
 </div>
 {% endfor %}
