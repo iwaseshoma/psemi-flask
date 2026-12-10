@@ -24,7 +24,8 @@ def create():
 def update(id):
     task = Todo.query.get(id)
     if request.method == 'GET':
-        return render_template('index.html', task=task)
+        tasks = Todo.query.all()
+        return render_template('index.html', tasks=tasks, edit_id=id)
     else:
         task.title = request.form.get('title')
         task.details = request.form.get('details')

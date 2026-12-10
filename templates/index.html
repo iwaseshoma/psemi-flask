@@ -13,10 +13,21 @@
 </div>
 {% for task in tasks %}
 <div class="task">
+  {% if task.id == edit_id %}
+  <form action="/update/{{ task.id }}" method="POST">
+    <label for="title">Title</label>
+    <input type="text" name="title" value="{{ task.title }}" />
+    <label for="details">Details</label>
+    <input type="text" name="details" value="{{ task.details }}" />
+    <input type="submit" value="Save" />
+    <a href="/">Cancel</a>
+  </form>
+  {% else %}
   <h2> タイトル : {{ task.title }}</h2>
   <p> 詳細 : {{ task.details }}</p>
-  <a href="/delete/{{ task.id }}" role="button">Delete</a>
   <a href="/update/{{ task.id }}" role="button">Update</a>
+  <a href="/delete/{{ task.id }}" role="button">Delete</a>
+  {% endif %}
 </div>
 {% endfor %}
 {% endblock %}
